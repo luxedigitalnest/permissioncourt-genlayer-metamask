@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
   <title>PermissionCourt — Agent mandates, independently judged</title>
-  <script type="module" crossorigin src="/permissioncourt-genlayer-metamask/assets/index-DgDvDto2.js"></script>
-  <link rel="stylesheet" crossorigin href="/permissioncourt-genlayer-metamask/assets/index-CLP7WJds.css">
+  <script type="module" crossorigin src="/permissioncourt-genlayer-metamask/assets/index-Dfskmvuz.js"></script>
+  <link rel="stylesheet" crossorigin href="/permissioncourt-genlayer-metamask/assets/index-3Oen7WTh.css">
 </head>
 <body>
   <div class="shell">
@@ -44,6 +44,13 @@
           <div class="step-label">02 / CONSENSUS</div>
           <h2>The ruling</h2>
           <div id="verdict" class="verdict-display uncertain"><div class="verdict-symbol">?</div><strong>AWAITING EVIDENCE</strong><small>Nothing submitted yet</small></div>
+          <section id="evidence" class="evidence-proof" hidden aria-live="polite">
+            <h3>On-chain evidence comparison</h3>
+            <p id="evidence-note"></p>
+            <div class="evidence-item"><strong>Stored mandate</strong><p id="stored-mandate"></p></div>
+            <div class="evidence-item"><strong>Proposed action</strong><p id="stored-action"></p></div>
+            <small id="evidence-disclosure"></small>
+          </section>
           <div class="timeline">
             <div><span class="timeline-dot"></span><p><b>01 — Wallet authorization</b><small>MetaMask signs the mandate &amp; proposed action</small></p></div>
             <div><span class="timeline-dot"></span><p><b>02 — On-chain evidence</b><small>GenLayer records immutable case inputs</small></p></div>
@@ -56,6 +63,6 @@
       <section class="footnote"><b>What makes this different?</b><span>GenLayer's validator verdict is generated through independent consensus, not a hard-coded browser decision. Ambiguous mandates fail closed to UNCERTAIN.</span></section>
     </main>
     <footer>PermissionCourt • An open prototype for the GenLayer Internet Court Partner Demo Lab • No real payments</footer>
-  </div>
+  </div>
 </body>
 </html>
