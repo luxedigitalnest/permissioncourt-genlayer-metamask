@@ -3,6 +3,7 @@ import { createClient } from 'genlayer-js';
 import { studionet } from 'genlayer-js/chains';
 import { recoverMessageAddress, stringToHex } from 'viem';
 import { canonicalMandate, normalizeCaseId, normalizeVerdict, assertWriteContext } from './mandate.js';
+import { evidenceSummary, evidenceDisclosure } from './evidence.js';
 
 const el = id => document.getElementById(id);
 const contractField = el('contract');
@@ -132,6 +133,7 @@ async function adjudicate() {
 
 async function refreshVerdict() {
   const input = caseInputs();
+  el('evidence').hidden = true;
   const verdict = await readClient.readContract({
     address:input.contract, functionName:'get_verdict', args:[input.caseId]
   });
@@ -145,6 +147,30 @@ async function refreshVerdict() {
       verdict === 'OPEN' ? 'AWAITING JUDGMENT' : 'UNCERTAIN',
     'Reported by GenLayer contract • ' + input.caseId);
   log('Read contract verdict: ' + verdict);
+  try {
+    const [mandate, action] = await Promise.all([
+      readClient.readContract({address:input.contract, functionName:'get_mandate', args:[input.caseId]}),
+      readClient.readContract({address:input.contract, functionName:'get_action', args:[input.caseId]})
+    ]);
+    if (contractField.value.trim().toLowerCase() !== input.contract.toLowerCase() || caseField.value.trim() !== input.caseId) {
+      log('Evidence discarded: selected contract or case changed while waiting');
+      return;
+    }
+    el('stored-mandate').textContent = String(mandate ?? '');
+    el('stored-action').textContent = String(action ?? '');
+    el('evidence-note').textContent = evidenceSummary(mandate, action, String(verdict));
+  } catch (error) {
+    if (contractField.value.trim().toLowerCase() !== input.contract.toLowerCase() || caseField.value.trim() !== input.caseId) {
+      log('Evidence discarded: selected contract or case changed while waiting');
+      return;
+    }
+    el('stored-mandate').textContent = 'Unavailable';
+    el('stored-action').textContent = 'Unavailable';
+    el('evidence-note').textContent = evidenceSummary('', '', String(verdict));
+    log('Evidence read unavailable: ' + (error?.message || String(error)));
+  }
+  el('evidence-disclosure').textContent = evidenceDisclosure();
+  el('evidence').hidden = false;
 }
 
 if (window.ethereum?.on) {
